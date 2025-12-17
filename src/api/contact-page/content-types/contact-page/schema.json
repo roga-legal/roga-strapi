@@ -1,0 +1,71 @@
+{
+  "kind": "singleType",
+  "collectionName": "contact_pages",
+  "info": {
+    "singularName": "contact-page",
+    "pluralName": "contact-pages",
+    "displayName": "Página de Contacto",
+    "description": "Contenido de la página de contacto del despacho. Incluye información de contacto, dirección, horarios de atención, mapa y aviso legal sobre protección de datos."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "introText": {
+      "type": "richtext",
+      "required": false,
+      "description": "Texto de bienvenida en la página de contacto. Invita a los visitantes a contactar, menciona disponibilidad para primeras consultas, etc. 1-2 párrafos."
+    },
+    "email": {
+      "type": "email",
+      "required": false,
+      "unique": false,
+      "description": "Email principal de contacto del despacho. Ejemplo: contacto@tudespacho.com o consultas@tudespacho.com"
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "maxLength": 20,
+      "description": "Teléfono principal del despacho. Formato recomendado: +34 91 234 56 78. Los visitantes podrán hacer clic para llamar desde móvil."
+    },
+    "whatsapp": {
+      "type": "string",
+      "required": false,
+      "maxLength": 20,
+      "description": "Número de WhatsApp Business (si es diferente al teléfono). Formato: +34612345678. Permite contacto directo vía WhatsApp."
+    },
+    "address": {
+      "type": "text",
+      "required": false,
+      "maxLength": 300,
+      "description": "Dirección completa del despacho. Incluye calle, número, código postal y ciudad. Ejemplo: 'Calle Mayor 15, 2º A\n28013 Madrid, España'"
+    },
+    "officeHours": {
+      "type": "text",
+      "required": false,
+      "maxLength": 500,
+      "description": "Horario de atención al público. Ejemplo: 'Lunes a Viernes: 9:00 - 14:00 y 16:00 - 19:00\nAtención con cita previa'"
+    },
+    "mapUrl": {
+      "type": "string",
+      "required": false,
+      "description": "URL de Google Maps con la ubicación del despacho. Haz clic en 'Compartir' en Google Maps y pega el enlace."
+    },
+    "mapEmbedCode": {
+      "type": "text",
+      "required": false,
+      "description": "Código de inserción (iframe) del mapa de Google Maps. En Google Maps > Compartir > Insertar un mapa > Copiar HTML. Muestra el mapa integrado en la página."
+    },
+    "legalNotice": {
+      "type": "richtext",
+      "required": false,
+      "description": "Aviso legal sobre protección de datos (RGPD) para el formulario de contacto. Informa sobre el tratamiento de datos personales según la normativa vigente."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

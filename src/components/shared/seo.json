@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_shared_seos",
+  "info": {
+    "displayName": "SEO",
+    "description": "Campos SEO reutilizables para optimización en buscadores y redes sociales. Incluye metadatos, Open Graph y configuración de indexación."
+  },
+  "options": {},
+  "attributes": {
+    "metaTitle": {
+      "type": "string",
+      "maxLength": 70,
+      "required": false,
+      "description": "Título que aparece en los resultados de búsqueda de Google. Máximo 70 caracteres. Incluye palabras clave relevantes."
+    },
+    "metaDescription": {
+      "type": "text",
+      "maxLength": 160,
+      "required": false,
+      "description": "Descripción que aparece en los resultados de búsqueda. Máximo 160 caracteres. Resume el contenido de forma atractiva para aumentar los clics."
+    },
+    "metaRobots": {
+      "type": "string",
+      "required": false,
+      "default": "index, follow",
+      "description": "Indica a los buscadores cómo indexar esta página. 'index, follow' permite la indexación. Usa 'noindex, nofollow' para páginas privadas."
+    },
+    "canonicalURL": {
+      "type": "string",
+      "required": false,
+      "description": "URL canónica de la página. Útil para evitar contenido duplicado. Ejemplo: https://tudespacho.com/areas-practica/civil"
+    },
+    "ogTitle": {
+      "type": "string",
+      "maxLength": 70,
+      "required": false,
+      "description": "Título que aparece al compartir en redes sociales (Facebook, LinkedIn, WhatsApp). Máximo 70 caracteres."
+    },
+    "ogDescription": {
+      "type": "text",
+      "maxLength": 200,
+      "required": false,
+      "description": "Descripción que aparece al compartir en redes sociales. Máximo 200 caracteres. Puede ser diferente a la meta descripción."
+    },
+    "ogImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Imagen que aparece al compartir en redes sociales. Tamaño recomendado: 1200x630 píxeles. Formato JPG o PNG."
+    }
+  }
+}

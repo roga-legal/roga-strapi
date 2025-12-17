@@ -1,0 +1,87 @@
+{
+  "kind": "collectionType",
+  "collectionName": "case_experiences",
+  "info": {
+    "singularName": "case-experience",
+    "pluralName": "case-experiences",
+    "displayName": "Casos de Experiencia",
+    "description": "Casos de éxito y experiencias profesionales anonimizadas. Muestra la metodología de trabajo y resultados obtenidos en casos reales, respetando la confidencialidad del cliente."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150,
+      "description": "Título del caso (ANONIMIZADO). No incluyas nombres reales de clientes. Ejemplo: 'Reclamación exitosa por despido improcedente' o 'Resolución de conflicto societario'"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "description": "Identificador único para la URL del caso. Se genera automáticamente del título."
+    },
+    "practiceArea": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::practice-area.practice-area",
+      "inversedBy": "cases",
+      "required": true,
+      "description": "Área de práctica a la que pertenece este caso. Selecciona la especialidad legal correspondiente."
+    },
+    "summary": {
+      "type": "text",
+      "required": false,
+      "maxLength": 400,
+      "description": "Resumen breve del caso. Máximo 400 caracteres. Describe en pocas líneas el tipo de caso y el resultado. Aparece en listados y previsualizaciones."
+    },
+    "problem": {
+      "type": "richtext",
+      "required": false,
+      "description": "Descripción del problema o situación inicial del cliente (ANONIMIZADO). Explica el conflicto legal o la necesidad que tenía el cliente. 1-2 párrafos."
+    },
+    "approach": {
+      "type": "richtext",
+      "required": false,
+      "description": "Estrategia y enfoque legal utilizado. Explica las acciones legales tomadas, la metodología de trabajo y los procedimientos seguidos. Demuestra tu expertise. 2-3 párrafos."
+    },
+    "outcome": {
+      "type": "richtext",
+      "required": false,
+      "description": "Resultado obtenido y beneficios para el cliente (ANONIMIZADO). Explica el desenlace del caso, sentencia, acuerdo o resolución alcanzada. Destaca los logros. 1-2 párrafos."
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Imagen ilustrativa del caso (GENÉRICA, sin identificar al cliente). Usa imágenes abstractas o relacionadas con el tipo de caso. Tamaño: 1200x800 píxeles."
+    },
+    "order": {
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "description": "Orden de visualización del caso. Números más bajos aparecen primero. Los casos más importantes o recientes deberían tener números bajos."
+    },
+    "dateCompleted": {
+      "type": "date",
+      "required": false,
+      "description": "Fecha aproximada de finalización del caso. Ejemplo: '2024-06-15'. Ayuda a mostrar casos recientes y mantener el contenido actualizado."
+    },
+    "attachments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.file-attachment",
+      "description": "Documentos adjuntos relacionados con el caso (sentencias anonimizadas, resoluciones, documentación legal, etc.). IMPORTANTE: Asegúrate de que todos los documentos estén anonimizados."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

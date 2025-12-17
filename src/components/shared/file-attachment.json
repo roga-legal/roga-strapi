@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_shared_file_attachments",
+  "info": {
+    "displayName": "Archivo Adjunto",
+    "description": "Componente para adjuntar archivos con título y descripción. Útil para documentos legales, PDFs, contratos de ejemplo, sentencias, etc."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "description": "Título descriptivo del archivo. Ejemplo: 'Sentencia completa del caso', 'Modelo de contrato', 'Documentación técnica'"
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false,
+      "maxLength": 300,
+      "description": "Subtítulo o descripción adicional del archivo. Ejemplo: 'PDF - 2.5 MB', 'Actualizado en enero 2024', 'Versión final aprobada'"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "description": "Archivo a adjuntar. Puede ser cualquier tipo: PDF, Word, Excel, imagen, video, etc."
+    }
+  }
+}

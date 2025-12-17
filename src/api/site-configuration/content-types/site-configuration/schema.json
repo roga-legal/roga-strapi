@@ -1,0 +1,129 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_configuration",
+  "info": {
+    "singularName": "site-configuration",
+    "pluralName": "site-configurations",
+    "displayName": "Configuración del Sitio",
+    "description": "Configuración global del sitio web: datos de contacto, redes sociales, analytics, textos legales y ajustes generales."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "maxLength": 100,
+      "required": false
+    },
+    "siteUrl": {
+      "type": "string",
+      "required": false
+    },
+    "siteDescription": {
+      "type": "text",
+      "maxLength": 300,
+      "required": false
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "favicon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "contactEmail": {
+      "type": "email",
+      "required": false
+    },
+    "contactPhone": {
+      "type": "string",
+      "maxLength": 20,
+      "required": false
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "maxLength": 20,
+      "required": false
+    },
+    "address": {
+      "type": "text",
+      "maxLength": 300,
+      "required": false
+    },
+    "socialLinkedin": {
+      "type": "string",
+      "required": false
+    },
+    "socialTwitter": {
+      "type": "string",
+      "required": false
+    },
+    "socialFacebook": {
+      "type": "string",
+      "required": false
+    },
+    "socialInstagram": {
+      "type": "string",
+      "required": false
+    },
+    "googleAnalyticsId": {
+      "type": "string",
+      "maxLength": 50,
+      "required": false
+    },
+    "googleTagManagerId": {
+      "type": "string",
+      "maxLength": 50,
+      "required": false
+    },
+    "metaPixelId": {
+      "type": "string",
+      "maxLength": 50,
+      "required": false
+    },
+    "googleSearchConsole": {
+      "type": "text",
+      "required": false
+    },
+    "customHeadScripts": {
+      "type": "text",
+      "required": false
+    },
+    "customBodyScripts": {
+      "type": "text",
+      "required": false
+    },
+    "avisoLegal": {
+      "type": "richtext",
+      "required": false
+    },
+    "politicaPrivacidad": {
+      "type": "richtext",
+      "required": false
+    },
+    "politicaCookies": {
+      "type": "richtext",
+      "required": false
+    },
+    "condicionesUso": {
+      "type": "richtext",
+      "required": false
+    },
+    "footerText": {
+      "type": "text",
+      "maxLength": 500,
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lawyer_profiles",
+  "info": {
+    "singularName": "lawyer-profile",
+    "pluralName": "lawyer-profiles",
+    "displayName": "Perfiles de Abogados",
+    "description": "Perfiles profesionales de los abogados del despacho. Incluye biografía, credenciales, experiencia, datos de contacto y documentación profesional de cada abogado."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100,
+      "description": "Nombre completo del abogado titular del despacho. Ejemplo: 'Juan García Martínez'"
+    },
+    "professionalTitle": {
+      "type": "string",
+      "required": false,
+      "maxLength": 150,
+      "default": "Abogado",
+      "description": "Título profesional y especialidades. Ejemplo: 'Abogado especialista en Derecho Civil y Mercantil' o 'Abogado Colegiado ICAM nº 12345'"
+    },
+    "profilePhoto": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Fotografía profesional del abogado. Recomendado: foto formal con fondo neutro, tamaño mínimo 800x800 píxeles, formato JPG o PNG."
+    },
+    "shortBio": {
+      "type": "text",
+      "required": false,
+      "maxLength": 300,
+      "description": "Biografía breve que aparece en resúmenes y previsualizaciones. Máximo 300 caracteres. Resume tu trayectoria y especialización principal."
+    },
+    "longBio": {
+      "type": "richtext",
+      "required": false,
+      "description": "Biografía completa del abogado. Incluye formación académica, trayectoria profesional, especializaciones, experiencia destacada y filosofía de trabajo. Varios párrafos."
+    },
+    "collegiateNumber": {
+      "type": "string",
+      "required": false,
+      "maxLength": 50,
+      "description": "Número de colegiado. Ejemplo: 'ICAM 12345' o '12345'. Aporta credibilidad y es información obligatoria para publicidad de servicios jurídicos."
+    },
+    "yearsOfExperience": {
+      "type": "integer",
+      "required": false,
+      "min": 0,
+      "max": 60,
+      "description": "Años de experiencia profesional como abogado. Solo introduce el número, ejemplo: 15"
+    },
+    "languages": {
+      "type": "json",
+      "required": false,
+      "description": "Idiomas en los que puedes atender a clientes. Formato JSON: [\"Español\", \"Inglés\", \"Francés\"]. Útil para clientes internacionales."
+    },
+    "email": {
+      "type": "email",
+      "required": false,
+      "unique": false,
+      "description": "Email profesional de contacto. Ejemplo: contacto@tudespacho.com. Aparecerá en tu página de perfil."
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "maxLength": 20,
+      "description": "Teléfono de contacto del despacho. Formato recomendado: +34 91 234 56 78 o 912 345 678"
+    },
+    "location": {
+      "type": "string",
+      "required": false,
+      "maxLength": 200,
+      "description": "Ubicación del despacho. Ejemplo: 'Madrid, España' o 'Calle Mayor 15, 28013 Madrid'. Ayuda con el SEO local."
+    },
+    "linkedinUrl": {
+      "type": "string",
+      "required": false,
+      "description": "URL completa de tu perfil de LinkedIn. Ejemplo: https://www.linkedin.com/in/tu-perfil. Refuerza tu credibilidad profesional."
+    },
+    "cvFile": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["files"],
+      "description": "Currículum vitae en formato PDF descargable. Los clientes potenciales podrán descargarlo desde tu perfil."
+    },
+    "attachments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.file-attachment",
+      "description": "Documentos adicionales del abogado (certificados profesionales, títulos académicos, publicaciones, ponencias, etc.)."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

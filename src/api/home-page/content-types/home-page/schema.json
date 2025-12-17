@@ -1,0 +1,84 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Página de Inicio",
+    "description": "Contenido de la página principal del despacho. Incluye hero, textos introductorios y secciones destacadas de áreas de práctica, casos de éxito y artículos."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100,
+      "description": "Título principal de la página de inicio. Es lo primero que ven los visitantes. Ejemplo: 'Despacho de Abogados en Madrid'"
+    },
+    "heroSubtitle": {
+      "type": "text",
+      "required": false,
+      "maxLength": 250,
+      "description": "Subtítulo o eslogan que complementa al título principal. Explica tu propuesta de valor. Ejemplo: 'Asesoramiento jurídico especializado con más de 20 años de experiencia'"
+    },
+    "heroCtaText": {
+      "type": "string",
+      "required": false,
+      "maxLength": 50,
+      "default": "Contacta ahora",
+      "description": "Texto del botón principal de llamada a la acción. Debe invitar al cliente a contactar. Ejemplo: 'Solicita consulta gratuita', 'Contacta ahora'"
+    },
+    "heroCtaLink": {
+      "type": "string",
+      "required": false,
+      "default": "/contacto",
+      "description": "Enlace del botón de llamada a la acción. Por defecto va a la página de contacto. Ejemplo: '/contacto' o 'tel:+34912345678'"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "description": "Imagen de fondo o principal del hero. Recomendado: 1920x1080px, formato JPG o WebP. Debe transmitir profesionalidad y confianza."
+    },
+    "introText": {
+      "type": "richtext",
+      "required": false,
+      "description": "Texto de presentación del despacho que aparece después del hero. Explica quién eres, tu experiencia y por qué los clientes deben confiar en ti. 2-3 párrafos."
+    },
+    "featuredPracticeAreas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::practice-area.practice-area",
+      "description": "Áreas de práctica destacadas que aparecerán en la página de inicio. Selecciona 3-6 de tus principales especialidades."
+    },
+    "featuredCases": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::case-experience.case-experience",
+      "description": "Casos de éxito destacados que mostrarán tu experiencia. Selecciona 2-4 casos representativos con buenos resultados."
+    },
+    "featuredArticles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::article.article",
+      "description": "Artículos destacados del blog que aparecerán en la página de inicio. Selecciona 3-6 artículos recientes o populares."
+    },
+    "featuredLawyers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::lawyer-profile.lawyer-profile",
+      "description": "Abogados destacados del despacho que aparecerán en la página de inicio. Selecciona los abogados principales o fundadores."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}
